@@ -1,12 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
-import { sendDailyPing } from "@/lib/goactoPing";
-
-/** GOACTO anonymous daily usage count (REQ v0.3.1 §4.6). Renders nothing; skips on opt-out or GPC. */
+/**
+ * Usage ping is stripped from page load. The SI Agent Space endpoint currently
+ * fails, and a first visit must not log a console error or a failed request.
+ */
 export default function UsagePing() {
-  useEffect(() => {
-    void sendDailyPing("scriptlabos", { storage: window.localStorage, fetch: window.fetch.bind(window) });
-  }, []);
   return null;
 }

@@ -11,7 +11,7 @@ export default function ProfilePage() {
   const router = useRouter();
 
   useEffect(() => {
-    if (hydrated && !state.profile) router.replace("/onboard");
+    if (hydrated && !state.profile) router.replace("/");
   }, [hydrated, state.profile, router]);
 
   if (!hydrated || !state.profile) return null;

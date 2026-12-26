@@ -53,7 +53,7 @@ export default function HistoryPage() {
 
   useEffect(() => {
     if (!hydrated) return;
-    if (!state.profile) router.push("/onboard");
+    if (!state.profile) router.push("/");
   }, [hydrated, state.profile, router]);
 
   const commitLog = useMemo(() => {

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useScriptLab } from "@/lib/ScriptLabProvider";
 import EcosystemFooter from "@/components/EcosystemFooter";
 import { uid } from "@/lib/gss";
-import { todayStr } from "@/lib/dates";
 import {
   EXAMPLE_WAKE_UPS,
   GOACTO_LINE,
@@ -14,9 +13,7 @@ import {
   STEP_ONE_LEAD,
   VALUE_CHIPS,
   VALUE_PICK_LIMIT,
-  blankSkippedProfile,
-  buildSampleExecutable,
-  buildSeedScripts,
+  sampleDayStart,
   toggleChip,
 } from "@/lib/onboarding";
 import MatrixRain from "./MatrixRain";
@@ -71,13 +68,7 @@ export default function OnboardingWizard() {
   };
 
   const skipToSampleDay = () => {
-    const scripts = buildSeedScripts();
-    dispatch({
-      type: "startSampleDay",
-      profile: blankSkippedProfile(new Date().toISOString()),
-      scripts,
-      executable: buildSampleExecutable(scripts, todayStr()),
-    });
+    dispatch(sampleDayStart());
     router.push("/dashboard");
   };
 

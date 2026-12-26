@@ -5,7 +5,6 @@ import { TimerProvider } from "@/components/TimerProvider";
 import AchievementToasts from "@/components/AchievementToasts";
 import CommandPalette from "@/components/CommandPalette";
 import RunningTimerChip from "@/components/RunningTimerChip";
-import UsagePing from "@/components/UsagePing";
 import {
   PWA_APPLE_TOUCH_ICON,
   PWA_ICONS,
@@ -103,7 +102,6 @@ export default function RootLayout({
             <RunningTimerChip />
             <AchievementToasts />
             <CommandPalette />
-            <UsagePing />
           </TimerProvider>
         </ScriptLabProvider>
       </body>
