@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useScriptLab } from "@/lib/ScriptLabProvider";
 import { uid, typeIcon } from "@/lib/gss";
 import { isOnLocalDay, todayStr } from "@/lib/dates";
 import { xpForRun } from "@/lib/gamification";
 import { canShipDay } from "@/lib/reflection";
 import { workbookUrl } from "@/lib/workbookLink";
+import { persistTodayExecutable } from "@/lib/sampleDayEdits";
+import ReturnLoopActions from "@/components/ReturnLoopActions";
 import type { Executable, ExecutableSlot } from "@/lib/types";
 
 const HOURS = Array.from({ length: 18 }, (_, i) => 5 + i); // 05:00 – 22:00
@@ -38,6 +40,10 @@ export default function DayBuilder() {
   const [drag, setDrag] = useState<PaletteItem | null>(null);
   const [picked, setPicked] = useState<PaletteItem | null>(null);
   const suppressClick = useRef(false);
+
+  useEffect(() => {
+    if (existing) setExe(existing);
+  }, [existing]);
 
   // Create lookup maps first
   const scriptById = useMemo(
@@ -136,6 +142,7 @@ export default function DayBuilder() {
   const update = (next: Executable) => {
     setExe(next);
     dispatch({ type: "upsertExecutable", exe: next });
+    persistTodayExecutable(next);
   };
 
   const setSlot = (i: number, slot: ExecutableSlot) => {
@@ -240,7 +247,8 @@ export default function DayBuilder() {
             </div>
           )}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <ReturnLoopActions />
           {exe.status === "draft" && (
             <button
               className="btn btn-primary"

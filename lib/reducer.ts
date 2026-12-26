@@ -45,6 +45,11 @@ export type Action =
       profile: Profile;
       scripts: GssFile[];
       executable: Executable;
+    }
+  | {
+      type: "resetSampleDay";
+      scripts: GssFile[];
+      executable: Executable;
     };
 
 export function reducer(state: ScriptLabState, action: Action): ScriptLabState {
@@ -74,6 +79,20 @@ export function reducer(state: ScriptLabState, action: Action): ScriptLabState {
         scripts,
         executables: hasDay
           ? state.executables
+          : [...state.executables, action.executable],
+      };
+    }
+    case "resetSampleDay": {
+      const exists = state.executables.some(
+        (exe) => exe.date === action.executable.date
+      );
+      return {
+        ...state,
+        scripts: action.scripts,
+        executables: exists
+          ? state.executables.map((exe) =>
+              exe.date === action.executable.date ? action.executable : exe
+            )
           : [...state.executables, action.executable],
       };
     }

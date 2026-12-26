@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import type { ScriptLabState } from "./types";
 import { emptyState, loadState, saveState } from "./storage";
+import { applySampleDayEdits } from "./sampleDayEdits";
 import { reducer, type Action } from "./reducer";
 
 interface Ctx {
@@ -23,7 +24,7 @@ export function ScriptLabProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = React.useState(false);
 
   useEffect(() => {
-    const loaded = loadState();
+    const loaded = applySampleDayEdits(loadState());
     dispatch({ type: "hydrate", state: loaded });
     setHydrated(true);
   }, []);

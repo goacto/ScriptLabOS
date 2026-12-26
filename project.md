@@ -56,6 +56,8 @@ Three companion files are living — every PR that changes behavior, visuals, or
 - The splash heading is **Welcome to ScriptLabOS**, visible on phone and desktop.
 - New user: after the boot sequence, **Open a sample day** loads every seed template, places a sample day on today's timeline, and opens Home. **Guided setup** is optional and opens `/onboard`.
 - Returning user: after the boot sequence, `[ enter ]` (or Enter / Space) opens Home (`/dashboard`)
+- Sample-day edits persist in `localStorage`. Home and Day Builder offer **Copy today's script** and a quiet **Reset sample day**.
+- Share cards use `https://scriptlabos.goacto.com/og-image.png` (1200×630).
 - Page load does not call the SI Agent Space ping.
 
 ### 3.2 Onboarding Installer Wizard (`/onboard`)

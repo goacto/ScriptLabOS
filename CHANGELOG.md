@@ -11,6 +11,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ## [Unreleased]
 
 ### Added
+- **Pass 3 return loop.** Sample-day edits persist in `localStorage` across reloads. Home and Day Builder include **Copy today's script** (with a clipboard fallback and a "Copied today's script" toast) and a quiet **Reset sample day** control that restores the default sample day and clears the saved edit state.
+- **Share card.** `og:image` and `twitter:image` point at `https://scriptlabos.goacto.com/og-image.png`, a 1200×630 dark-and-amber card. Twitter uses `summary_large_image`.
 - **Pass 2 polish.** The splash, setup footer, and Settings about include one quiet link: **Explore all GOACTO games and tools**, opening https://goacto.com/pages/games in a new tab.
 - **Pass 1 first visit.** The splash shows a visible **Welcome to ScriptLabOS** heading on phone and desktop. After boot, a first visit opens a sample day in one click. Guided setup stays available as an optional button.
 - **Another way to focus.** The splash, the onboarding footer, and Settings → About say how ScriptLabOS differs: habits as code in a terminal-style OS. Focus Log (https://focus.goacto.com) is first and labeled the main focus app. Mindscape (https://mindscape.goacto.com) is one line as a focus game. The footer link **Free one-page book guide** opens https://goacto.com/pages/atomic-habits. The in-app workbook link is unchanged.
@@ -25,6 +27,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The footer line reads "Growing Ourselves and Contributing To Others".
 
 ### Fixed
+- **Splash and footer tap targets.** The four ecosystem links on the splash and footers are at least 40px tall on a 390×844 phone.
 - **Workbook line after ship.** The quiet $7 workbook sentence on Day Builder stays for the rest of that local day, including after a refresh. It is still one plain link, shown only once the day is shipped.
 - **Local calendar days.** Day boundaries, streaks, daily logs, export filenames, and Analytics labels use the user's local date. They no longer flip to the next day in the evening (after 00:00 UTC).
 - **Import validation.** Invalid JSON and wrong-shaped files show the real error and leave current data alone. A backup import asks before it overwrites existing data.

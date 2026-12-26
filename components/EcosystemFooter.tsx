@@ -3,7 +3,8 @@ const outbound = {
   rel: "noopener noreferrer",
 } as const;
 
-const linkClass = "text-matrix hover:text-matrix-dim transition-colors";
+const linkClass =
+  "inline-flex items-center justify-center min-h-[40px] py-2 text-matrix hover:text-matrix-dim transition-colors";
 
 /**
  * How ScriptLabOS sits next to GOACTO's other focus tools, plus the free guide.
@@ -51,7 +52,7 @@ export default function EcosystemFooter() {
         <a
           href="https://goacto.com/pages/games"
           data-testid="goacto-games-tools"
-          className="text-ink/50 hover:text-matrix-dim transition-colors break-words"
+          className="inline-flex items-center justify-center min-h-[40px] py-2 text-ink/50 hover:text-matrix-dim transition-colors break-words"
           {...outbound}
         >
           Explore all GOACTO games and tools
