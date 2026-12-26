@@ -42,7 +42,7 @@ export default function QuickLogWidget() {
       {activeScripts.length > 0 && (
         <div className="panel p-6 mb-4">
           <h2 className="text-lg text-matrix font-bold mb-1">
-            🐛 Active Bugs & Viruses
+            🐛 Active Bugs and Viruses
           </h2>
           <p className="text-xs text-muted mb-4">
             Quick-log when you catch yourself running these scripts

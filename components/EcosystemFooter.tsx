@@ -8,6 +8,7 @@ const linkClass = "text-matrix hover:text-matrix-dim transition-colors";
 /**
  * How ScriptLabOS sits next to GOACTO's other focus tools, plus the free guide.
  * Focus Log stays first and is named the main focus app.
+ * The games-and-tools line stays last and quieter than the focus links.
  */
 export default function EcosystemFooter() {
   return (
@@ -44,6 +45,16 @@ export default function EcosystemFooter() {
           {...outbound}
         >
           Free one-page book guide
+        </a>
+      </p>
+      <p className="pt-1">
+        <a
+          href="https://goacto.com/pages/games"
+          data-testid="goacto-games-tools"
+          className="text-ink/50 hover:text-matrix-dim transition-colors break-words"
+          {...outbound}
+        >
+          Explore all GOACTO games and tools
         </a>
       </p>
     </div>

@@ -18,7 +18,7 @@ const TUTORIALS = [
           heading: "Script Types",
           bullets: [
             "[OS] Baseline - Heartbeat habits (sleep, breathe, hydrate)",
-            "[UPD] Update - Learning & skill practice",
+            "[UPD] Update - Learning and skill practice",
             "[UP+] Upgrade - Identity-level paradigm shifts",
             "[BUG] Bug - Old habits you notice and log",
             "[VIR] Virus - Old beliefs to branch past (keep the old line; write the new one beside it)",
@@ -178,7 +178,7 @@ const TUTORIALS = [
   },
   {
     id: "profile",
-    title: "👤 Profile & Values",
+    title: "👤 Profile and Values",
     description: "Align your scripts with who you are",
     content: {
       title: "Your Developer Profile",
@@ -209,13 +209,13 @@ const TUTORIALS = [
   },
   {
     id: "gamification",
-    title: "🎮 XP, Levels & Achievements",
+    title: "🎮 XP, Levels and Achievements",
     description: "Track your growth journey",
     content: {
       title: "The Progression System",
       sections: [
         {
-          heading: "XP & Levels",
+          heading: "XP and Levels",
           bullets: [
             "Earn XP by completing scripts",
             "Level up: Junior Dev → Dev → Senior Dev → Staff → Architect of Self",
@@ -273,7 +273,7 @@ const TUTORIALS = [
           ],
         },
         {
-          heading: "Growing & Contributing",
+          heading: "Growing and Contributing",
           text: "Reflection is how you grow yourself. Sharing your insights is how you contribute to others. Both are essential to the GOACTO mission.",
         },
       ],

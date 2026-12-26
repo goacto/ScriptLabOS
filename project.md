@@ -52,6 +52,7 @@ Three companion files are living — every PR that changes behavior, visuals, or
 - Footer line: "Growing Ourselves and Contributing To Others"
 - One line on how ScriptLabOS differs, with Focus Log (https://focus.goacto.com) first and labeled the main focus app, and Mindscape (https://mindscape.goacto.com) as a focus game
 - Footer link: "Free one-page book guide" → https://goacto.com/pages/atomic-habits
+- Quiet footer link: "Explore all GOACTO games and tools" → https://goacto.com/pages/games
 - The splash heading is **Welcome to ScriptLabOS**, visible on phone and desktop.
 - New user: after the boot sequence, **Open a sample day** loads every seed template, places a sample day on today's timeline, and opens Home. **Guided setup** is optional and opens `/onboard`.
 - Returning user: after the boot sequence, `[ enter ]` (or Enter / Space) opens Home (`/dashboard`)

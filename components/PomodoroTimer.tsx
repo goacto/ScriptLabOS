@@ -226,7 +226,7 @@ export default function PomodoroTimer() {
 
               <div>
                 <label className="block text-sm text-ink/90 mb-1">
-                  💡 Insights & revisions (what to edit for next run)
+                  💡 Insights and revisions (what to edit for next run)
                 </label>
                 <textarea
                   rows={2}
