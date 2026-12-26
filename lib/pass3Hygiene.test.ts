@@ -67,6 +67,7 @@ describe("Pass 3 share card and tap targets", () => {
     const files = [
       "components/ReturnLoopActions.tsx",
       "lib/copyTodayScript.ts",
+      "lib/exportDayMarkdown.ts",
       "lib/sampleDayEdits.ts",
       "app/layout.tsx",
     ];
