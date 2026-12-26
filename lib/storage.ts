@@ -422,6 +422,7 @@ export function importState(json: string): ScriptLabState {
 export function resetState(): void {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(KEY);
+  window.localStorage.removeItem("scriptlab:sample-day-edits");
 }
 
 const isBadHabit = (script: GssFile) =>

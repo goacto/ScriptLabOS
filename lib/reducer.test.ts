@@ -153,6 +153,33 @@ describe("reducer: sample day", () => {
     });
     expect(again).toBe(next);
   });
+
+  it("resetSampleDay restores today's executable and keeps the profile", () => {
+    const scripts = [baseline({ title: "Morning Breathwork" })];
+    const edited = {
+      id: "day-1",
+      date: "2026-11-05",
+      slots: [{ time: "07:00" }],
+      status: "draft" as const,
+    };
+    const restored = {
+      ...edited,
+      slots: [{ time: "07:00", scriptId: scripts[0].id }],
+    };
+    const seeded: ScriptLabState = {
+      ...emptyState,
+      profile: { ...profile, name: "" },
+      scripts,
+      executables: [edited],
+    };
+    const next = reducer(seeded, {
+      type: "resetSampleDay",
+      scripts,
+      executable: restored,
+    });
+    expect(next.profile?.name).toBe("");
+    expect(next.executables).toEqual([restored]);
+  });
 });
 
 describe("reducer: reset + importAll", () => {
