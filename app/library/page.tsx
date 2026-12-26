@@ -18,7 +18,7 @@ export default function LibraryPage() {
   const [showTemplates, setShowTemplates] = useState(false);
 
   useEffect(() => {
-    if (hydrated && !state.profile) router.replace("/onboard");
+    if (hydrated && !state.profile) router.replace("/");
   }, [hydrated, state.profile, router]);
 
   useEffect(() => {

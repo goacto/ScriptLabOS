@@ -5,7 +5,12 @@ import { useRouter } from "next/navigation";
 import MatrixRain from "./MatrixRain";
 import EcosystemFooter from "./EcosystemFooter";
 import { useScriptLab } from "@/lib/ScriptLabProvider";
-import { GOACTO_LINE } from "@/lib/onboarding";
+import {
+  GOACTO_LINE,
+  GUIDED_SETUP_LABEL,
+  OPEN_SAMPLE_DAY_LABEL,
+  sampleDayStart,
+} from "@/lib/onboarding";
 
 const BOOT_LINES = [
   "> boot: scriptlabos.v0.1",
@@ -17,7 +22,7 @@ const BOOT_LINES = [
 
 export default function Splash() {
   const router = useRouter();
-  const { state, hydrated } = useScriptLab();
+  const { state, hydrated, dispatch } = useScriptLab();
   const [shown, setShown] = useState(0);
   const [done, setDone] = useState(false);
   const [echo, setEcho] = useState<string | null>(null);
@@ -46,13 +51,21 @@ export default function Splash() {
 
   const returning = hydrated && Boolean(state.profile);
 
+  const openSampleDay = () => {
+    dispatch(sampleDayStart());
+    router.push("/dashboard");
+  };
+
   useEffect(() => {
     if (!done || !hydrated) return;
-    if (!state.profile) {
-      router.replace("/onboard");
-      return;
-    }
-    const advance = () => router.push("/dashboard");
+    const advance = () => {
+      if (state.profile) {
+        router.push("/dashboard");
+        return;
+      }
+      dispatch(sampleDayStart());
+      router.push("/dashboard");
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -61,18 +74,21 @@ export default function Splash() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [done, hydrated, state.profile, router]);
+  }, [done, hydrated, state.profile, router, dispatch]);
 
   return (
     <div className="relative w-full min-h-screen overflow-x-hidden overflow-y-auto bg-bg">
       <MatrixRain opacity={0.55} />
       <div className="absolute inset-0 bg-gradient-to-b from-bg/30 via-bg/60 to-bg" />
       <div className="relative z-10 flex flex-col items-center justify-center w-full min-h-screen text-center px-4 py-6">
-        <div className="crt-text mb-4 animate-flicker">
-          <div className="text-matrix text-5xl md:text-7xl font-bold tracking-tight">
-            &lt;/&gt; ScriptLabOS
+        <h1 className="text-3xl sm:text-4xl md:text-5xl text-matrix crt-text font-bold tracking-tight max-w-full px-1">
+          Welcome to ScriptLabOS
+        </h1>
+        <div className="crt-text mb-4 mt-4 animate-flicker">
+          <div className="text-matrix text-4xl md:text-6xl font-bold tracking-tight">
+            {"</>"} ScriptLabOS
           </div>
-          <div className="text-matrix-dim tracking-[0.4em] text-xs md:text-sm mt-3">
+          <div className="text-matrix-dim tracking-[0.28em] sm:tracking-[0.4em] text-xs md:text-sm mt-3">
             B Y &nbsp; G O A C T O
           </div>
         </div>
@@ -81,7 +97,7 @@ export default function Splash() {
           <p className="text-matrix font-semibold">We are the developers of our life.</p>
           <p className="text-ink/70 text-sm">Boot the OS.</p>
         </div>
-        <div className="panel px-6 py-4 text-left font-mono text-sm text-matrix w-full max-w-md">
+        <div className="panel px-4 sm:px-6 py-4 text-left font-mono text-sm text-matrix w-full max-w-md">
           {BOOT_LINES.slice(0, shown).map((l) => (
             <div key={l} className="crt-text">
               {l}
@@ -112,6 +128,28 @@ export default function Splash() {
             </button>
             <div className="text-[10px] text-muted tracking-[0.3em]">
               press enter or space
+            </div>
+          </div>
+        )}
+        {done && hydrated && !returning && (
+          <div className="mt-8 flex flex-col items-center gap-3 w-full max-w-md">
+            <button
+              autoFocus
+              type="button"
+              className="btn btn-primary min-h-11 w-full justify-center"
+              onClick={openSampleDay}
+            >
+              {OPEN_SAMPLE_DAY_LABEL}
+            </button>
+            <button
+              type="button"
+              className="btn min-h-11 w-full justify-center"
+              onClick={() => router.push("/onboard")}
+            >
+              {GUIDED_SETUP_LABEL}
+            </button>
+            <div className="text-[10px] text-muted tracking-[0.2em]">
+              press enter or space to open a sample day
             </div>
           </div>
         )}

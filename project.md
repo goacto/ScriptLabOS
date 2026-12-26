@@ -52,11 +52,13 @@ Three companion files are living — every PR that changes behavior, visuals, or
 - Footer line: "Growing Ourselves and Contributing To Others"
 - One line on how ScriptLabOS differs, with Focus Log (https://focus.goacto.com) first and labeled the main focus app, and Mindscape (https://mindscape.goacto.com) as a focus game
 - Footer link: "Free one-page book guide" → https://goacto.com/pages/atomic-habits
-- New user: the boot sequence lands on onboarding step 1. There is no separate `[ enter ]` tap.
+- The splash heading is **Welcome to ScriptLabOS**, visible on phone and desktop.
+- New user: after the boot sequence, **Open a sample day** loads every seed template, places a sample day on today's timeline, and opens Home. **Guided setup** is optional and opens `/onboard`.
 - Returning user: after the boot sequence, `[ enter ]` (or Enter / Space) opens Home (`/dashboard`)
+- Page load does not call the SI Agent Space ping.
 
 ### 3.2 Onboarding Installer Wizard (`/onboard`)
-Styled as an OS installer with steps and a progress bar ("Installing ScriptLabOS...").
+Optional guided setup, styled as an OS installer with steps and a progress bar ("Installing ScriptLabOS..."). A first visit does not have to walk these steps.
 1. **Welcome** — leads with "Your day runs on habits. Write the ones you want, and run them each morning." The `[OS]` / `[UPD]` / `[BUG]` lines stay as code styling. **Skip setup, show me a sample day** loads every seed template, places a sample day on today's timeline, and opens Home.
 2. **Developer Profile** — display name
 3. **Wake-up Statement** — one optional field. Three examples are tap-to-pick and fill that field.

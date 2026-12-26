@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { TEMPLATES } from "./templates";
 import {
   GOACTO_LINE,
+  GUIDED_SETUP_LABEL,
+  OPEN_SAMPLE_DAY_LABEL,
   SKIP_SETUP_LABEL,
   SKIP_VALUES_LABEL,
   STEP_ONE_LEAD,
@@ -14,6 +16,7 @@ import {
   blankSkippedProfile,
   buildSampleExecutable,
   buildSeedScripts,
+  sampleDayStart,
   toggleChip,
   unownedTemplates,
 } from "./onboarding";
@@ -60,6 +63,14 @@ describe("sample day", () => {
       createdAt: "t",
     });
   });
+
+  it("builds the first-visit sample day payload", () => {
+    const start = sampleDayStart(new Date(2026, 10, 5, 9));
+    expect(start.type).toBe("startSampleDay");
+    expect(start.profile.name).toBe("");
+    expect(start.scripts).toHaveLength(TEMPLATES.length);
+    expect(start.executable.date).toBe("2026-11-05");
+  });
 });
 
 describe("values chips", () => {
@@ -96,17 +107,20 @@ describe("first-minute copy", () => {
       "Your day runs on habits. Write the ones you want, and run them each morning."
     );
     expect(SKIP_SETUP_LABEL).toBe("Skip setup, show me a sample day");
+    expect(OPEN_SAMPLE_DAY_LABEL).toBe("Open a sample day");
+    expect(GUIDED_SETUP_LABEL).toBe("Guided setup");
     expect(SETUP_SCRIPTS_LABEL).toBe("Set up my scripts");
     expect(SKIP_VALUES_LABEL).toBe("skip for now");
     expect(GOACTO_LINE).toBe("Growing Ourselves and Contributing To Others");
     expect(GOACTO_LINE).not.toContain("And");
   });
 
-  it("wires those lines into the screens and drops the extra splash tap for new users", () => {
+  it("opens a sample day from splash and keeps guided setup optional", () => {
     const wizard = src("components/OnboardingWizard.tsx");
     const splash = src("components/Splash.tsx");
     const settings = src("app/settings/page.tsx");
     const setup = src("components/SetupScripts.tsx");
+    const layout = src("app/layout.tsx");
 
     expect(wizard).toContain("STEP_ONE_LEAD");
     expect(wizard).toContain("SKIP_SETUP_LABEL");
@@ -116,12 +130,20 @@ describe("first-minute copy", () => {
     expect(wizard).not.toContain("Seed Templates");
 
     expect(splash).toContain("GOACTO_LINE");
-    expect(splash).toContain('router.replace("/onboard")');
+    expect(splash).toContain("OPEN_SAMPLE_DAY_LABEL");
+    expect(splash).toContain("GUIDED_SETUP_LABEL");
+    expect(splash).toContain("sampleDayStart");
+    expect(splash).toContain("<h1");
+    expect(splash).toContain("Welcome to ScriptLabOS");
+    expect(splash).not.toContain('router.replace("/onboard")');
     expect(splash).not.toContain("And Contributing");
 
     expect(settings).toContain("GOACTO_LINE");
     expect(settings).toContain("<SetupScripts />");
     expect(settings).not.toContain("And Contributing");
     expect(setup).toContain("SETUP_SCRIPTS_LABEL");
+
+    expect(layout).not.toContain("UsagePing");
+    expect(layout).not.toContain("siagentspace.com/api/ping");
   });
 });

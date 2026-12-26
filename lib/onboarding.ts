@@ -1,4 +1,5 @@
 import type { Executable, GssFile, Profile } from "./types";
+import { todayStr } from "./dates";
 import { uid } from "./gss";
 import { EXAMPLE_WAKE_UPS, TEMPLATES, templateToGss } from "./templates";
 
@@ -9,6 +10,10 @@ export const STEP_ONE_LEAD =
   "Your day runs on habits. Write the ones you want, and run them each morning.";
 
 export const SKIP_SETUP_LABEL = "Skip setup, show me a sample day";
+
+export const OPEN_SAMPLE_DAY_LABEL = "Open a sample day";
+
+export const GUIDED_SETUP_LABEL = "Guided setup";
 
 export const SETUP_SCRIPTS_LABEL = "Set up my scripts";
 
@@ -62,6 +67,17 @@ export function blankSkippedProfile(createdAt: string): Profile {
 /** Every curated seed template, as library scripts. */
 export function buildSeedScripts(): GssFile[] {
   return TEMPLATES.map((template) => templateToGss(template));
+}
+
+/** First-visit payload: empty profile, seed scripts, and today's sample day. */
+export function sampleDayStart(now: Date = new Date()) {
+  const scripts = buildSeedScripts();
+  return {
+    type: "startSampleDay" as const,
+    profile: blankSkippedProfile(now.toISOString()),
+    scripts,
+    executable: buildSampleExecutable(scripts, todayStr(now)),
+  };
 }
 
 export function hourLabel(hour: number): string {

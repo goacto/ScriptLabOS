@@ -25,8 +25,8 @@ npm run dev       # http://localhost:3000
 
 **What you'll see**
 
-1. `/` renders the splash: a Matrix digital-rain canvas behind a CRT boot log. A new user lands on onboarding step 1 when the log finishes (no `[ enter ]` tap). A returning user still presses `[ enter ]` to open `/dashboard`.
-2. Onboard: welcome (plain lead, code styling, skip to a sample day), name, one optional wake-up, value chips, and goals. Seed templates are loaded by the skip path, or later from Settings → "Set up my scripts".
+1. `/` renders the splash: a Matrix digital-rain canvas behind a CRT boot log, with a visible **Welcome to ScriptLabOS** heading. After boot, a new user opens a sample day in one click, or chooses optional **Guided setup**. A returning user still presses `[ enter ]` to open `/dashboard`. Page load does not ping SI Agent Space.
+2. Onboard is optional guided setup: welcome (plain lead, code styling, skip to a sample day), name, one optional wake-up, value chips, and goals. Seed templates are loaded by the sample-day path, or later from Settings → "Set up my scripts".
 3. After onboarding, your data lives in `localStorage` under key `scriptlab:v1`.
 
 **The authenticated routes**
