@@ -5,6 +5,7 @@ import { TimerProvider } from "@/components/TimerProvider";
 import AchievementToasts from "@/components/AchievementToasts";
 import CommandPalette from "@/components/CommandPalette";
 import RunningTimerChip from "@/components/RunningTimerChip";
+import { CANONICAL_HREF } from "@/lib/canonical";
 import {
   PWA_APPLE_TOUCH_ICON,
   PWA_ICONS,
@@ -22,7 +23,6 @@ export const metadata: Metadata = {
   },
   description: SEO_DESCRIPTION,
   metadataBase: new URL("https://scriptlabos.goacto.com"),
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "https://scriptlabos.goacto.com/",
@@ -88,6 +88,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        <link rel="canonical" href={CANONICAL_HREF} />
         <script
           dangerouslySetInnerHTML={{
             __html: `
