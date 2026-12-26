@@ -6,6 +6,7 @@ All notable changes to **ScriptLabOS by GOACTO** are documented here.
 
 ## First minute
 
+- Sample-day edits stay after a reload. Home and Day Builder can copy today's script, and Reset sample day restores the starter plan.
 - The splash, setup footer, and Settings about include a quiet link: "Explore all GOACTO games and tools" (https://goacto.com/pages/games).
 - The splash heading reads "Welcome to ScriptLabOS" on phone and desktop.
 - After boot, a first visit can open a sample day in one click. Guided setup is optional.

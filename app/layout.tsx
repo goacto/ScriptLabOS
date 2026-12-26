@@ -29,11 +29,20 @@ export const metadata: Metadata = {
     title: "ScriptLabOS by Team GOACTO",
     description: SEO_DESCRIPTION,
     siteName: "Team GOACTO",
+    images: [
+      {
+        url: "https://scriptlabos.goacto.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "ScriptLabOS by Team GOACTO",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "ScriptLabOS by Team GOACTO",
     description: SEO_DESCRIPTION,
+    images: ["https://scriptlabos.goacto.com/og-image.png"],
   },
   appleWebApp: {
     capable: true,

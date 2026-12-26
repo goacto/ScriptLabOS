@@ -71,8 +71,8 @@ project.md   Canonical spec + seed config
 
 All state is held in a single `ScriptLabProvider` (React Context + `useReducer`) defined in `lib/ScriptLabProvider.tsx`. The provider:
 
-1. On mount, reads `localStorage` via `loadState()` and dispatches `{ type: "hydrate", state }`.
-2. Wraps every state change in a `useEffect` that re-serialises to `localStorage` via `saveState()`.
+1. On mount, reads `localStorage` via `loadState()`, overlays any saved sample-day edits from `scriptlab:sample-day-edits`, and dispatches `{ type: "hydrate", state }`.
+2. Wraps every state change in a `useEffect` that re-serialises to `localStorage` via `saveState()`. Day Builder also writes today's executable to `scriptlab:sample-day-edits`. **Reset sample day** restores the default sample timeline and clears that edit key.
 3. Exposes `{ state, dispatch, hydrated }` through `useScriptLab()`.
 
 The reducer itself lives in `lib/reducer.ts` as a pure function with an exported `Action` union. Keep it pure — the tests in `lib/reducer.test.ts` import it directly and rely on no I/O.
