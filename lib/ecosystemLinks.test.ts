@@ -37,16 +37,30 @@ describe("Focus Log and free book guide links", () => {
     expect(footer).toContain("the main focus app");
     expect(footer).toContain("https://mindscape.goacto.com");
     expect(footer).toContain("a focus game");
+    expect(footer).toContain("https://goacto.com/pages/games");
+    expect(footer).toContain("Explore all GOACTO games and tools");
 
     const focusAt = footer.indexOf("https://focus.goacto.com");
     const mindAt = footer.indexOf("https://mindscape.goacto.com");
+    const gamesAt = footer.indexOf("https://goacto.com/pages/games");
     expect(focusAt).toBeGreaterThan(-1);
     expect(mindAt).toBeGreaterThan(focusAt);
+    expect(gamesAt).toBeGreaterThan(mindAt);
 
-    for (const testId of ["focus-log-link", "free-book-guide"]) {
+    for (const testId of [
+      "focus-log-link",
+      "free-book-guide",
+      "goacto-games-tools",
+    ]) {
       const tag = anchorTag(footer, testId);
       expect(tag).not.toMatch(/\bhidden\b|sr-only|display:\s*none/);
     }
+
+    const gamesTag = anchorTag(footer, "goacto-games-tools");
+    expect(gamesTag).toContain('href="https://goacto.com/pages/games"');
+    expect(gamesTag).toContain("{...outbound}");
+    expect(footer).toContain('target: "_blank"');
+    expect(footer).toContain('rel: "noopener noreferrer"');
 
     for (const file of SURFACES) {
       const text = src(file);
@@ -71,5 +85,27 @@ describe("Focus Log and free book guide links", () => {
     );
     expect(src("components/NavBar.tsx")).not.toContain("focus.goacto.com");
     expect(src("app/layout.tsx")).not.toContain("atomic-habits");
+  });
+
+  it("keeps user-facing copy free of ampersands", () => {
+    const uiFiles = [
+      "components/EcosystemFooter.tsx",
+      "components/Splash.tsx",
+      "components/OnboardingWizard.tsx",
+      "components/QuickLogWidget.tsx",
+      "components/TutorialViewer.tsx",
+      "components/PomodoroTimer.tsx",
+      "app/settings/page.tsx",
+      "lib/templates.ts",
+      "lib/onboarding.ts",
+    ];
+    for (const file of uiFiles) {
+      const text = src(file)
+        .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\/\/.*$/gm, "");
+      expect(text, file).not.toMatch(/ & /);
+      expect(text, file).not.toMatch(/&amp;/);
+    }
   });
 });

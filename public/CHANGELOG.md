@@ -6,6 +6,7 @@ All notable changes to **ScriptLabOS by GOACTO** are documented here.
 
 ## First minute
 
+- The splash, setup footer, and Settings about include a quiet link: "Explore all GOACTO games and tools" (https://goacto.com/pages/games).
 - The splash heading reads "Welcome to ScriptLabOS" on phone and desktop.
 - After boot, a first visit can open a sample day in one click. Guided setup is optional.
 - Step 1 of guided setup leads with a plain sentence and offers "Skip setup, show me a sample day". That loads starter scripts and a sample day, then opens Home.
@@ -13,7 +14,7 @@ All notable changes to **ScriptLabOS by GOACTO** are documented here.
 - Values are chips. Pick 3, or skip for now.
 - Settings has "Set up my scripts" for adding starter habits later.
 - The line under the splash and in Settings reads "Growing Ourselves and Contributing To Others".
-- The splash, setup footer, and Settings about link Focus Log (the main focus app) and Mindscape (a focus game), plus a free one-page book guide.
+- The splash, setup footer, and Settings about link Focus Log (the main focus app) and Mindscape (a focus game), plus a free one-page book guide and the GOACTO games and tools page.
 - Page load does not call the usage ping.
 
 ## Fixes
