@@ -31,7 +31,7 @@ Living list of everything we've deferred or haven't started yet. Ordered loosely
 
 - [ ] **E2E** — a Playwright smoke test that runs the onboarding → create script → start timer → compile day flow.
 - [ ] **ESLint config** — `next lint` currently uses Next's defaults; tighten with `@typescript-eslint` strict rules.
-- [ ] **A11y pass** — the IDE look is keyboard-unfriendly in places (file tree focus ring, modal dialogs). Audit with axe.
+- [ ] **A11y pass** — skip link, main landmark, and 44px taps shipped in Pass 5. File tree focus ring and remaining modal dialogs still need an axe audit.
 
 ## Known bugs
 

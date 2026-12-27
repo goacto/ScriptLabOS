@@ -89,7 +89,7 @@ export default function QuickLogWidget() {
                   </div>
                   <button
                     onClick={() => quickLog(script.id)}
-                    className="btn !py-1 !px-3 text-xs"
+                    className="btn !py-1 !px-3 text-xs min-h-11"
                   >
                     Quick Log
                   </button>
@@ -130,7 +130,7 @@ export default function QuickLogWidget() {
                   </div>
                   <button
                     onClick={() => quickLog(script.id)}
-                    className="btn !py-1 !px-2 text-xs opacity-70 hover:opacity-100"
+                    className="btn !py-1 !px-2 text-xs min-h-11 opacity-70 hover:opacity-100"
                   >
                     Log again
                   </button>

@@ -106,9 +106,12 @@ export default function RootLayout({
         />
       </head>
       <body className="scanlines">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <ScriptLabProvider>
           <TimerProvider>
-            {children}
+            <main id="main-content">{children}</main>
             <RunningTimerChip />
             <AchievementToasts />
             <CommandPalette />

@@ -117,11 +117,38 @@ select:focus {
   color: #04070a;
 }
 
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  color: var(--matrix);
+  border: 1px solid var(--matrix);
+  border-radius: 0.25rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+button,
+.btn,
+nav a,
+header a {
+  min-height: 44px;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
+  min-height: 44px;
   border: 1px solid rgba(0, 179, 107, 0.4);
   color: var(--matrix);
   background: rgba(0, 179, 107, 0.08);

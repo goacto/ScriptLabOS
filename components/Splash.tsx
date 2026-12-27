@@ -162,7 +162,7 @@ export default function Splash() {
             href="https://GOACTO.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-matrix hover:text-matrix-dim transition-colors mt-1 inline-flex items-center justify-center min-h-[40px] py-2"
+            className="text-xs text-matrix hover:text-matrix-dim transition-colors mt-1 inline-flex items-center justify-center min-h-11 py-2"
           >
             Learn more at GOACTO.com
           </a>

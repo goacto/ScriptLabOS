@@ -172,7 +172,7 @@ export default function PomodoroTimer() {
                 📖 Read more on Grokipedia →
               </a>
               <button
-                className="btn btn-primary"
+                className="btn btn-primary min-h-11"
                 onClick={() => setShowPomodoroInfo(false)}
               >
                 Got it!
@@ -241,7 +241,7 @@ export default function PomodoroTimer() {
 
             <div className="flex gap-3 justify-end">
               <button
-                className="btn btn-primary"
+                className="btn btn-primary min-h-11"
                 onClick={handleReflectionSubmit}
                 disabled={!canSubmitReflection}
                 title={
@@ -319,7 +319,7 @@ export default function PomodoroTimer() {
           <div className="flex flex-wrap gap-2 justify-center mb-8">
             {!running ? (
               <button
-                className="btn btn-primary"
+                className="btn btn-primary min-h-11"
                 onClick={() => {
                   primeChime();
                   begin(script.id, script.durationMin * 60);
@@ -329,12 +329,12 @@ export default function PomodoroTimer() {
                 {paused ? "▶ resume" : "▶ start"}
               </button>
             ) : (
-              <button className="btn" onClick={() => pause()}>
+              <button className="btn min-h-11" onClick={() => pause()}>
                 ⏸ pause
               </button>
             )}
             <button
-              className="btn"
+              className="btn min-h-11"
               onClick={() => {
                 reset(script.id, script.durationMin * 60);
                 setChecked({});
@@ -343,7 +343,7 @@ export default function PomodoroTimer() {
             >
               ⟲ reset
             </button>
-            <button className="btn" onClick={handleBail}>
+            <button className="btn min-h-11" onClick={handleBail}>
               Log what I did
             </button>
           </div>
