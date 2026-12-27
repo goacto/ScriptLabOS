@@ -6,6 +6,8 @@ All notable changes to **ScriptLabOS by GOACTO** are documented here.
 
 ## First minute
 
+- Home and Day Builder can end the day and roll unfinished items into tomorrow.
+- Cmd+K or Ctrl+K opens a command palette that can add a task, export the day, or roll unfinished items. A Cmd K button opens it on a phone.
 - Home and Day Builder can export today's script as a Markdown file named `scriptlabos-day-YYYY-MM-DD.md`.
 - Sample-day edits stay after a reload. Home and Day Builder can copy today's script, and Reset sample day restores the starter plan.
 - The splash, setup footer, and Settings about include a quiet link: "Explore all GOACTO games and tools" (https://goacto.com/pages/games).

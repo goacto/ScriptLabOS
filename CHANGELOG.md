@@ -11,6 +11,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ## [Unreleased]
 
 ### Added
+- **Pass 5 end-of-day roll.** Home and Day Builder include **End Day and Roll Unfinished**. One click keeps completed items on today and moves unfinished planned items onto tomorrow, with a short confirmation toast. Scripts stay in the library.
+- **Pass 5 command palette.** `Cmd+K` / `Ctrl+K` opens a quick-add palette. A 44px **Cmd K** button opens it on a phone. The palette can add a task, **Export day (.md)**, or **End Day and Roll Unfinished**.
+- **Pass 5 headers and SEO.** Responses send `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `Content-Security-Policy-Report-Only`. `robots.txt` and `sitemap.xml` point at `https://scriptlabos.goacto.com/`.
+- **Pass 5 landmarks.** The layout includes a skip-to-content link and `<main id="main-content">`. Landing and workspace taps are at least 44px tall.
 - **Pass 4 Markdown export.** Home and Day Builder include **Export day (.md)** next to **Copy today's script**. One click downloads `scriptlabos-day-YYYY-MM-DD.md` with today's planned scripts. The control is at least 40px tall and wraps cleanly on a 390×844 phone.
 - **Canonical URL.** The document head declares `<link rel="canonical" href="https://scriptlabos.goacto.com/">`.
 - **Pass 3 return loop.** Sample-day edits persist in `localStorage` across reloads. Home and Day Builder include **Copy today's script** (with a clipboard fallback and a "Copied today's script" toast) and a quiet **Reset sample day** control that restores the default sample day and clears the saved edit state.

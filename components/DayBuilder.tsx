@@ -251,7 +251,7 @@ export default function DayBuilder() {
           <ReturnLoopActions />
           {exe.status === "draft" && (
             <button
-              className="btn btn-primary"
+              className="btn btn-primary min-h-11"
               onClick={startDay}
               disabled={plannedScriptIds.length === 0}
               title={plannedScriptIds.length === 0 ? "Add scripts to your plan first" : "Begin executing today's plan"}
@@ -261,7 +261,7 @@ export default function DayBuilder() {
           )}
           {exe.status === "in-progress" && (
             <button
-              className="btn btn-primary"
+              className="btn btn-primary min-h-11"
               onClick={completeDay}
               title="Review and complete today's build"
             >
@@ -361,13 +361,13 @@ export default function DayBuilder() {
 
             <div className="flex gap-3 justify-end">
               <button
-                className="btn"
+                className="btn min-h-11"
                 onClick={() => setShowReview(false)}
               >
                 Cancel
               </button>
               <button
-                className="btn btn-primary"
+                className="btn btn-primary min-h-11"
                 onClick={shipDay}
                 disabled={!canShip}
                 title={
@@ -394,7 +394,7 @@ export default function DayBuilder() {
             href={workbookUrl()}
             target="_blank"
             rel="noopener"
-            className="underline text-ink/80"
+            className="underline text-ink/80 inline-flex items-center min-h-11"
           >
             30-Day Habit Builder Workbook ($7)
           </a>

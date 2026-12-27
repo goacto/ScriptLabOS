@@ -68,7 +68,7 @@ export default function PackagesView() {
             group .gss files into reusable bundles
           </div>
         </div>
-        <button className="btn btn-primary" onClick={startNew}>
+        <button className="btn btn-primary min-h-11" onClick={startNew}>
           + new package
         </button>
       </div>
@@ -91,7 +91,7 @@ export default function PackagesView() {
                     setEditingId(p.id);
                     setDraftName(p.title);
                   }}
-                  className={`w-full text-left px-2 py-1 rounded ${
+                  className={`w-full text-left min-h-11 px-2 py-1 rounded ${
                     editingId === p.id
                       ? "bg-matrix/15 text-matrix crt-text"
                       : "hover:bg-matrix/5 text-ink/80"
@@ -119,7 +119,7 @@ export default function PackagesView() {
                 />
               </div>
               <button
-                className="btn btn-danger !py-1 text-xs mt-5"
+                className="btn btn-danger !py-1 text-xs min-h-11 mt-5"
                 onClick={() => {
                   if (confirm(`Delete package "${editing.title}"?`)) {
                     dispatch({ type: "deletePackage", id: editing.id });

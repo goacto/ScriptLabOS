@@ -43,11 +43,11 @@ describe("Pass 3 share card and tap targets", () => {
     expect(png.bytes).toBeGreaterThan(1000);
   });
 
-  it("gives splash and footer links a 40px tap target", () => {
+  it("gives splash and footer links a 44px tap target", () => {
     const footer = src("components/EcosystemFooter.tsx");
     const splash = src("components/Splash.tsx");
-    expect(footer).toContain("min-h-[40px]");
-    expect(splash).toContain("min-h-[40px]");
+    expect(footer).toContain("min-h-11");
+    expect(splash).toContain("min-h-11");
 
     for (const testId of [
       "focus-log-link",
@@ -57,10 +57,10 @@ describe("Pass 3 share card and tap targets", () => {
     ]) {
       const tag = anchorTag(footer, testId);
       const usesSharedClass = tag.includes("className={linkClass}");
-      const usesInlineClass = tag.includes("min-h-[40px]");
+      const usesInlineClass = tag.includes("min-h-11");
       expect(usesSharedClass || usesInlineClass, testId).toBe(true);
     }
-    expect(footer).toMatch(/linkClass[\s\S]*min-h-\[40px\]/);
+    expect(footer).toMatch(/linkClass[\s\S]*min-h-11/);
   });
 
   it("keeps new customer-facing copy free of ampersands", () => {

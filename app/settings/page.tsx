@@ -165,7 +165,7 @@ export default function SettingsPage() {
                   Download all your scripts, profile, and progress as JSON
                 </div>
               </div>
-              <button className="btn !py-2 !px-4" onClick={onExport}>
+              <button className="btn min-h-11 !py-2 !px-4" onClick={onExport}>
                 ⬇ Export
               </button>
             </div>
@@ -177,7 +177,7 @@ export default function SettingsPage() {
                   Restore from a previously exported JSON file
                 </div>
               </div>
-              <label className="btn !py-2 !px-4 cursor-pointer">
+              <label className="btn min-h-11 !py-2 !px-4 cursor-pointer">
                 ⬆ Import
                 <input
                   type="file"
@@ -214,7 +214,7 @@ export default function SettingsPage() {
                 </div>
               </div>
               <button
-                className="btn btn-danger !py-2 !px-4"
+                className="btn btn-danger min-h-11 !py-2 !px-4"
                 onClick={onReset}
               >
                 🗑 Reset
@@ -232,7 +232,7 @@ export default function SettingsPage() {
 
           <button
             onClick={() => setShowTutorial(true)}
-            className="btn btn-primary w-full !py-4 flex flex-col items-center"
+            className="btn btn-primary min-h-11 w-full !py-4 flex flex-col items-center"
           >
             <div className="text-lg font-bold">📘 View Interactive Tutorials</div>
             <div className="text-xs opacity-80 mt-1">
@@ -251,7 +251,7 @@ export default function SettingsPage() {
           <div className="grid md:grid-cols-3 gap-3">
             <button
               onClick={() => setViewingDoc("changelog")}
-              className="btn !py-3 !px-4 flex-col items-start"
+              className="btn min-h-11 !py-3 !px-4 flex-col items-start"
             >
               <div className="text-sm font-bold text-matrix">📝 Changelog</div>
               <div className="text-xs text-muted text-left">
@@ -261,7 +261,7 @@ export default function SettingsPage() {
 
             <button
               onClick={() => setViewingDoc("backlog")}
-              className="btn !py-3 !px-4 flex-col items-start"
+              className="btn min-h-11 !py-3 !px-4 flex-col items-start"
             >
               <div className="text-sm font-bold text-matrix">📋 Backlog</div>
               <div className="text-xs text-muted text-left">
@@ -271,7 +271,7 @@ export default function SettingsPage() {
 
             <button
               onClick={() => setViewingDoc("engineering")}
-              className="btn !py-3 !px-4 flex-col items-start"
+              className="btn min-h-11 !py-3 !px-4 flex-col items-start"
             >
               <div className="text-sm font-bold text-matrix">📚 Engineering Guide</div>
               <div className="text-xs text-muted text-left">
@@ -315,7 +315,7 @@ export default function SettingsPage() {
               href="https://GOACTO.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-matrix-dim hover:text-matrix transition-colors"
+              className="inline-flex items-center justify-center min-h-11 text-sm text-matrix-dim hover:text-matrix transition-colors"
             >
               {GOACTO_LINE}
             </a>

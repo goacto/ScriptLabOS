@@ -18,6 +18,8 @@ import {
   clearSampleDayEdits,
   restoreDefaultSampleDay,
 } from "@/lib/sampleDayEdits";
+import { END_DAY_ROLL_LABEL } from "@/lib/endDayRoll";
+import { commitEndDayRoll } from "@/lib/applyDayActions";
 
 export default function ReturnLoopActions() {
   const { state, dispatch } = useScriptLab();
@@ -58,6 +60,11 @@ export default function ReturnLoopActions() {
     clearSampleDayEdits();
   };
 
+  const onEndDay = () => {
+    const result = commitEndDayRoll(state, dispatch, today);
+    setToast(result.toast);
+  };
+
   return (
     <div
       className="flex flex-wrap items-center gap-2 max-w-full"
@@ -80,6 +87,14 @@ export default function ReturnLoopActions() {
         onClick={onExport}
       >
         {EXPORT_DAY_MD_LABEL}
+      </button>
+      <button
+        type="button"
+        data-testid="end-day-roll"
+        className="btn min-h-11 max-w-full whitespace-normal"
+        onClick={onEndDay}
+      >
+        {END_DAY_ROLL_LABEL}
       </button>
       <button
         type="button"

@@ -102,7 +102,7 @@ export default function BuildStatusHUD() {
               {yesterdayFocus}
             </div>
           )}
-          <Link href="/day" className="btn btn-primary mt-4 w-full block text-center">
+          <Link href="/day" className="btn btn-primary mt-4 w-full min-h-11 inline-flex items-center justify-center text-center">
             {status === "draft" && "📝 Plan Today"}
             {status === "in-progress" && "🎯 Continue Building"}
             {status === "complete" && "👁 View Build"}
@@ -163,19 +163,19 @@ export default function BuildStatusHUD() {
       )}
 
       <div className="grid md:grid-cols-3 gap-4">
-        <Link href="/library" className="panel p-5 block hover:shadow-glow-sm">
+        <Link href="/library" className="panel p-5 min-h-11 block hover:shadow-glow-sm">
           <div className="text-matrix font-bold">Library →</div>
           <div className="text-xs text-muted mt-1">
             Edit, create, branch .gss files.
           </div>
         </Link>
-        <Link href="/day" className="panel p-5 block hover:shadow-glow-sm">
+        <Link href="/day" className="panel p-5 min-h-11 block hover:shadow-glow-sm">
           <div className="text-matrix font-bold">Day Builder →</div>
           <div className="text-xs text-muted mt-1">
             Schedule today's executable.
           </div>
         </Link>
-        <Link href="/tester" className="panel p-5 block hover:shadow-glow-sm">
+        <Link href="/tester" className="panel p-5 min-h-11 block hover:shadow-glow-sm">
           <div className="text-matrix font-bold">Script Tester →</div>
           <div className="text-xs text-muted mt-1">
             Run a script in a Pomodoro window.

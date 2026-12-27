@@ -105,10 +105,12 @@ describe("export day Markdown", () => {
     expect(actions).toContain('data-testid="copy-today-script"');
     const copyAt = actions.indexOf('data-testid="copy-today-script"');
     const exportAt = actions.indexOf('data-testid="export-day-md"');
+    const endAt = actions.indexOf('data-testid="end-day-roll"');
     const resetAt = actions.indexOf('data-testid="reset-sample-day"');
     expect(copyAt).toBeGreaterThan(-1);
     expect(exportAt).toBeGreaterThan(copyAt);
-    expect(resetAt).toBeGreaterThan(exportAt);
+    expect(endAt).toBeGreaterThan(exportAt);
+    expect(resetAt).toBeGreaterThan(endAt);
     expect(actions).toContain("min-h-11");
     expect(actions).toContain("flex-wrap");
     expect(actions).not.toMatch(/ & /);

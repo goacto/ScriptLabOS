@@ -30,7 +30,7 @@ export default function NavBar() {
     <>
       <header className="sticky top-0 z-30 panel border-0 border-b !rounded-none backdrop-blur overflow-x-hidden">
         <div className="max-w-6xl mx-auto flex items-center gap-2 sm:gap-4 md:gap-6 px-2 sm:px-4 py-3 text-sm">
-          <Link href="/dashboard" className="inline-flex items-center self-stretch text-matrix crt-text font-bold whitespace-nowrap text-xs sm:text-sm flex-shrink-0">
+          <Link href="/dashboard" className="inline-flex items-center min-h-11 self-stretch text-matrix crt-text font-bold whitespace-nowrap text-xs sm:text-sm flex-shrink-0">
             &lt;/&gt; ScriptLabOS
           </Link>
 
@@ -40,7 +40,7 @@ export default function NavBar() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={`px-2 lg:px-3 py-1 rounded whitespace-nowrap text-xs lg:text-sm ${
+                className={`inline-flex items-center min-h-11 px-2 lg:px-3 py-1 rounded whitespace-nowrap text-xs lg:text-sm ${
                   pathname === n.href
                     ? "bg-matrix/15 text-matrix crt-text"
                     : "text-ink/70 hover:text-matrix"
@@ -60,6 +60,17 @@ export default function NavBar() {
               <span className="hidden sm:inline"> · {state.xp} XP · 🌱 {state.streak}</span>
             </span>
 
+            <button
+              type="button"
+              data-testid="command-palette-open"
+              aria-label="Open command palette"
+              className="lg:hidden inline-flex items-center justify-center min-h-11 min-w-11 px-2 text-xs text-matrix"
+              onClick={() =>
+                window.dispatchEvent(new Event("scriptlab:open-command-palette"))
+              }
+            >
+              Cmd K
+            </button>
             {/* Mobile Hamburger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
