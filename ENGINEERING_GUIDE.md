@@ -53,6 +53,10 @@ npm test            # vitest run
 npm run test:watch  # vitest watch
 ```
 
+**CI**
+
+GitHub Actions runs `.github/workflows/ci.yml` on pushes to `main` and on pull requests. The job installs with `npm ci` on Node 22, then runs `npm run typecheck`, `npm test`, and `npm run build`. `npm run lint` is listed above, but ESLint is not installed or configured yet, so CI does not run it.
+
 **Where the source lives**
 
 ```

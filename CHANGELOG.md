@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ## [Unreleased]
 
 ### Added
+- **GitHub Actions CI.** Pushes to `main` and pull requests run typecheck, Vitest, and the Next.js production build on Node 22 with npm dependency caching.
 - **Pass 3 return loop.** Sample-day edits persist in `localStorage` across reloads. Home and Day Builder include **Copy today's script** (with a clipboard fallback and a "Copied today's script" toast) and a quiet **Reset sample day** control that restores the default sample day and clears the saved edit state.
 - **Share card.** `og:image` and `twitter:image` point at `https://scriptlabos.goacto.com/og-image.png`, a 1200×630 dark-and-amber card. Twitter uses `summary_large_image`.
 - **Pass 2 polish.** The splash, setup footer, and Settings about include one quiet link: **Explore all GOACTO games and tools**, opening https://goacto.com/pages/games in a new tab.
